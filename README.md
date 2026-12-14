@@ -84,5 +84,3 @@ npm run tauri build
 `npm run check` 会运行 JavaScript 测试、前端构建和 Rust 测试。
 
 图片浏览、缩略图、EXIF 侧栏和放映界面在 [`src/viewer/`](src/viewer)，目录扫描、元数据读取和系统集成在 [`src-tauri/src/viewer.rs`](src-tauri/src/viewer.rs)。
-
-截图拍摄于 macOS 版。示例照片来自 Wikimedia Commons，已进入公有领域或以 CC0 发布。[山谷远眺](https://commons.wikimedia.org/wiki/File:Tunnel_view,_Yosemite.jpg) · [优胜美地山谷](https://commons.wikimedia.org/wiki/File:Yosemite_Valley_%28Unsplash%29.jpg) · [默塞德河](https://commons.wikimedia.org/wiki/File:Yosemite_Valley,_United_States_%28Unsplash_8BFWBUkSqQo%29.jpg) · [山间瀑布](https://commons.wikimedia.org/wiki/File:Waterfall_on_Yosemite_cliff_%28Unsplash%29.jpg)
