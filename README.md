@@ -1,137 +1,88 @@
-# 方序看图 (Fangxu Viewer)
+# 方序看图（Fangxu Viewer）
 
-一款极速、轻量、跨平台（Windows + macOS）的简约看图软件。基于 Tauri 2 + Rust + 原生 JavaScript 构建。
+简体中文 · [English](README_EN.md)
 
----
+**方序看图是一款面向 Windows、macOS 和 Linux 的轻量本地图片查看器。** 打开一张照片，就能按自然文件名顺序翻看同目录的图片，用缩略图快速跳转，放大检查细节，或查看相机拍摄参数。看图和读取 EXIF 可离线完成，适合整理照片、检查设计素材和全屏放映。
 
-## 产品特性
+**[下载最新版](https://github.com/goldenwind/fangxu-viewer/releases/latest)** · [查看历史版本](https://github.com/goldenwind/fangxu-viewer/releases) · [反馈问题](https://github.com/goldenwind/fangxu-viewer/issues)
 
-- **极致看图体验**：
-  - 沉浸式暗黑底色 (`#18181b`) 与透明图棋盘格背景；
-  - 半透明毛玻璃悬浮底部控制药丸栏（支持无操作自动淡化与升降适配）；
-  - 左右两侧边缘动态半透明大翻页箭头（鼠标悬停浮现）；
-  - 鼠标滚轮快速翻页，支持 `Cmd/Ctrl + 滚轮` 以光标所在点为中心平滑缩放，按住左键自由拖拽平移；
-  - 鼠标双击智能切换“适应窗口”与“1:1 实际大小”。
-- **多格式全能支持**：
-  - 支持 JPG、JPEG、PNG、GIF、WebP、BMP、SVG、ICO、TIFF、TIF、AVIF、HEIC 等主流图片格式；
-  - 支持多帧动图与透明通道无损查看。
-- **极速同级目录浏览**：
-  - 打开任意图片，自动高效扫描同目录全部图片；
-  - 采用**自然数文件名排序 (Natural Sort)**，精准还原 `img1, img2, img10` 逻辑顺序。
-- **底部缩略图胶片条 (Filmstrip)**：
-  - 缩略图区域悬停自动浮现，正中对齐，支持两边淡出渐变；
-  - 按 `T` 或点击底部胶片图标展开/收起底部缩略图导航栏；
-  - 缩略图横向滑动，自动居中当前高亮图片，点击快速跳转。
-- **图片属性与 EXIF 详情**：
-  - 按 `I` 呼出侧边抽屉，直观查看尺寸、分辨率 (MP)、色彩空间、文件大小、修改时间；
-  - 支持数码相机/手机拍摄参数：光圈、快门、ISO、焦距、曝光补偿、闪光灯、相机与镜头型号。
-- **全屏放映与幻灯片 (Slideshow)**：
-  - 按 `F11` 或 `Enter` 一键全屏（全屏时自动隐藏顶部标题栏）；
-  - 按 `F5` 开启全屏幻灯片放映，提供悬浮 mini 播控条（播放/暂停、多档间隔调节 1.5s/3s/5s/8s）。
-- **个性化偏好设置（使用习惯自定义）**：
-  - 按 `Ctrl/Cmd + ,` 或点击右上角“设置”图标呼出偏好设置面板；
-  - **打开图片显示**：默认 1:1 显示，超出窗口则自动适应窗口；
-  - **鼠标滚轮习惯**：支持“向下/向上滚动翻页浏览”与“以光标为中心实时缩放”自选切换；
-  - **翻页循环穿透**：可配置首末张循环穿透（末张继续翻回到首张）或触底停止；
-  - **底部缩略图胶片栏**：可设置鼠标悬停显示或常驻显示；
-  - **双击交互**：可自选双击“适应窗口与 1:1 实际尺寸切换”或双击“进入/退出全屏”；
-  - **视口背景风格**：支持沉浸深灰、透明棋盘格、纯黑背景、极简浅灰四种主题风格；
-  - **放映速度**：自定义幻灯片轮播间隔（1.5s / 3s / 5s / 8s）。
-- **纯粹本地离线**：
-  - 极简、纯粹、安全的本地开箱即用看图工具。
+![方序看图 macOS 主界面，中央显示风景照片，底部可用缩略图浏览同一文件夹](docs/screenshots/folder-browsing.webp)
 
----
+*打开任意一张照片后，按方向键翻页，或按 `T` 展开缩略图并点击跳转。*
 
-## 快捷键一览
+## 下载安装
 
-| 快捷键 | 功能说明 |
-| :--- | :--- |
-| **`←` / `PageUp` / `A`** | 上一张图片 |
-| **`→` / `PageDown` / `D`** | 下一张图片 |
-| **`Home` / `End`** | 跳转到当前目录第一张 / 最后一张图片 |
-| **`空格 (Space)`** | 下一张图片 / 幻灯片播放时暂停与继续 |
-| **`鼠标滚轮`** | 翻页（默认）或缩放（可在设置中自选习惯） |
-| **`⌘ / Ctrl + 滚轮`** | 以光标位置为中心缩放 |
-| **`鼠标左键拖拽`** | 放大后平移查看细节 |
-| **`鼠标双击`** | 适应窗口与 1:1 切换 / 全屏切换（可在设置中自选习惯） |
-| **`双击标题栏`** | 放大占满屏幕 / 还原窗口 |
-| **`↑` / `+` / `=`** | 放大图片 |
-| **`↓` / `-`** | 缩小图片 |
-| **`1`** | 实际大小 (100% 原始比例) |
-| **`0`** | 适应窗口大小 |
-| **`L`** | 逆时针旋转 90° |
-| **`R`** | 顺时针旋转 90° |
-| **`H` / `V`** | 水平镜像翻转 / 垂直翻转 |
-| **`F11` / `Enter`** | 进入 / 退出全屏模式 |
-| **`F5`** | 开启幻灯片自动放映 |
-| **`T`** | 展开 / 折叠底部缩略图胶片栏 |
-| **`I`** | 打开 / 关闭图片属性与 EXIF 详情 |
-| **`Delete`** | 将当前图片移入系统回收站 |
-| **`Ctrl` / `Cmd` + `,`** | 打开偏好设置 |
-| **`Ctrl` / `Cmd` + `O`** | 打开本地图片 |
-| **`Ctrl` / `Cmd` + `S`** | 图片另存为 |
-| **`Ctrl` / `Cmd` + `C`** | 复制图片数据至系统剪贴板 |
-| **`Esc`** | 退出全屏 / 关闭弹窗 / 重置缩放 |
+在 [GitHub Releases](https://github.com/goldenwind/fangxu-viewer/releases/latest) 展开 **Assets**，选择设备对应的文件。
 
----
+| 平台 | 下载哪个文件 |
+| --- | --- |
+| Windows x64 | `_x64-setup.exe` 安装版，或 `_windows_x64.exe` 独立可执行版 |
+| macOS（Apple 芯片） | `_aarch64.dmg`，打开后将应用拖入「应用程序」 |
+| macOS（Intel 芯片） | `_x64.dmg`，打开后将应用拖入「应用程序」 |
+| Linux x64 | Debian / Ubuntu 选 `_amd64.deb`，也可使用 `_amd64.AppImage` |
+
+## 功能与使用场景
+
+- **连续浏览文件夹**。打开一张图片即可浏览同目录照片，`img1`、`img2`、`img10` 按数字顺序排列。可从设置开启子目录扫描，用底部缩略图直接跳到目标图片。
+- **放大检查图片细节**。在适应窗口和 1:1 实际大小之间切换，按住 `Ctrl` / `⌘` 滚动鼠标可围绕光标缩放。支持拖拽平移、旋转和镜像翻转，透明素材可用棋盘格背景检查边缘。
+- **查看图片属性和 EXIF**。边看照片边核对像素尺寸、文件大小和修改时间。文件含有拍摄信息时，还能查看相机、镜头、快门、光圈、ISO 和焦距。
+- **全屏浏览和幻灯片放映**。按 `Enter` 进入全屏，或按 `F5` 自动轮播。放映间隔支持 1.5、3、5、8 秒，适合逐张审阅和展示照片。
+- **按习惯调整界面和操作**。滚轮可设为翻页或缩放，双击可设为切换缩放状态或全屏。也可调整首尾循环、缩略图显示方式和画布背景。
+- **在 macOS 上转换图片**。右键打开「转换图像」，用系统图像处理引擎将支持的源图另存为 JPEG、PNG 或 HEIF，可同时限制长边尺寸。
+
+## 界面截图
+
+### 照片属性和 EXIF
+
+![方序看图的 EXIF 侧栏，在照片旁显示相机型号、光圈、快门、ISO 和焦距](docs/screenshots/photo-exif.webp)
+
+*按 `I` 展开右侧属性栏，查看照片的文件信息和拍摄参数。*
+
+### 图片格式转换（macOS）
+
+![方序看图的 macOS 图片转换窗口，当前选择转换为 PNG、保留原尺寸和元数据](docs/screenshots/image-conversion-macos.webp)
+
+*从右键菜单进入转换窗口，可保留原尺寸或将长边限制为 640、1280 或 1920 像素，新文件保存在源图所在的文件夹。*
+
+## 支持的图片格式
+
+常用格式包括 **JPEG / JPG、PNG、APNG、GIF、WebP、BMP、SVG、AVIF、HEIC / HEIF、TIFF 和 ICO**，也可浏览 TGA、HDR、OpenEXR、QOI、PNM 等格式。HEIC / HEIF 等格式的显示取决于系统 WebView 的解码支持。
+
+## 快捷键
+
+| 按键或操作 | 功能 |
+| --- | --- |
+| `Ctrl` / `⌘` + `O` | 打开本地图片 |
+| `←` / `→`，`PageUp` / `PageDown`，`A` / `D` | 上一张 / 下一张 |
+| `Home` / `End` | 跳到首张 / 末张 |
+| `Space` | 下一张，或暂停 / 继续幻灯片 |
+| 滚轮 | 翻页或缩放，可在设置中切换 |
+| `Ctrl` / `⌘` + 滚轮 | 以光标为中心缩放 |
+| 鼠标左键拖拽，双击图片 | 平移图片，或切换缩放状态 / 全屏 |
+| 双击标题栏 | 最大化 / 还原窗口 |
+| `↑` / `+` / `=`，`↓` / `-` | 放大 / 缩小 |
+| `1` / `0` | 1:1 实际大小 / 适应窗口 |
+| `L` / `R`，`H` / `V` | 向左 / 向右旋转，水平 / 垂直翻转 |
+| `T` / `I` | 切换缩略图栏 / 图片属性栏 |
+| `Enter` 或 `F11`，`F5` | 切换全屏，开启或退出幻灯片 |
+| `Ctrl` / `⌘` + `,` | 打开设置 |
+| `Ctrl` / `⌘` + `S`，`Ctrl` / `⌘` + `C` | 另存为 / 复制图片 |
+| `Delete`（macOS 也支持 `⌘` + `Backspace`） | 将当前图片移入系统回收站 |
+| `Esc` | 关闭弹窗、退出放映或全屏，或关闭当前窗口 |
 
 ## 开发与构建
 
-### 环境要求
-- Node.js 20+
-- Rust stable (1.80+)
-- 操作系统对应 Tauri 2 依赖
+方序看图使用 Tauri 2、Rust 和原生 JavaScript。请准备 Node.js 20.19+（20.x）或 22.12+、Rust stable 和当前系统的 [Tauri 2 构建依赖](https://v2.tauri.app/start/prerequisites/)。
 
-### 本地开发
 ```bash
-# 安装依赖
-npm install
-
-# 启动开发服务器
+npm ci
 npm run tauri dev
-```
-
-### 自动化验证与构建
-```bash
-# 运行单元测试
-npm run test
-
-# 构建前端产物
-npm run build
-
-# Rust 编译与测试
-cargo test --manifest-path src-tauri/Cargo.toml
-
-# 一键运行全部检查
 npm run check
+npm run tauri build
 ```
 
----
+`npm run check` 会运行 JavaScript 测试、前端构建和 Rust 测试。
 
-## 架构概览
+图片浏览、缩略图、EXIF 侧栏和放映界面在 [`src/viewer/`](src/viewer)，目录扫描、元数据读取和系统集成在 [`src-tauri/src/viewer.rs`](src-tauri/src/viewer.rs)。
 
-```
-fangxu-viewer/
-├── src/
-│   ├── main.js                  # 入口与组件编排
-│   ├── config.js                # 产品元数据与配置
-│   ├── styles.css               # 毛玻璃深色主题样式与控件布局
-│   └── viewer/
-│       ├── canvas-view.js       # 核心视口：缩放、平移、双击、旋转变换
-│       ├── controller.js        # 业务状态总控、序列导航、快捷键调度
-│       ├── ui-toolbar.js        # 顶部信息栏、底部悬浮栏、左右翻页浮层
-│       ├── filmstrip.js         # 底部缩略图胶片栏
-│       ├── exif-drawer.js       # 图片属性与 EXIF 详情抽屉
-│       ├── slideshow.js         # 全屏幻灯片自动轮播
-│       ├── empty-state.js       # 极简欢迎屏幕与拖拽提示
-│       ├── settings.js          # 用户偏好设置管理器（LocalStorage 持久化）
-│       ├── settings-modal.js    # 偏好设置交互弹窗（习惯配置）
-│       └── natural-sort.js      # 自然数文件名排序
-├── src-tauri/
-│   ├── Cargo.toml               # Rust 依赖声明
-│   ├── tauri.conf.json          # Tauri 窗口与安全策略
-│   └── src/
-│       ├── lib.rs               # Tauri 入口与命令注册
-│       └── viewer.rs            # 目录扫描、自然排序、EXIF解析、回收站、剪贴板
-└── test/                        # 单元测试集
-```
+截图拍摄于 macOS 版。示例照片来自 Wikimedia Commons，已进入公有领域或以 CC0 发布。[山谷远眺](https://commons.wikimedia.org/wiki/File:Tunnel_view,_Yosemite.jpg) · [优胜美地山谷](https://commons.wikimedia.org/wiki/File:Yosemite_Valley_%28Unsplash%29.jpg) · [默塞德河](https://commons.wikimedia.org/wiki/File:Yosemite_Valley,_United_States_%28Unsplash_8BFWBUkSqQo%29.jpg) · [山间瀑布](https://commons.wikimedia.org/wiki/File:Waterfall_on_Yosemite_cliff_%28Unsplash%29.jpg)
